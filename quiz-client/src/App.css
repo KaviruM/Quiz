@@ -1,0 +1,108 @@
+.app {
+  height: 100vh;
+  width: 100vw;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  padding: 0;
+  margin: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.poll-card {
+  background: white;
+  border-radius: 10px;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+  width: 90%;
+  max-width: 600px;
+  padding: 20px;
+  margin: 20px;
+}
+
+.poll-title {
+  margin: 0 0 25px 0;
+  font-size: 42px;
+  font-weight: 700;
+  color: #000;
+}
+
+.options {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+.option {
+  border: 3px solid #e5e7eb;
+  border-radius: 12px;
+  padding: 24px 20px;
+  cursor: pointer;
+  background: white;
+  transition: all 0.2s;
+}
+
+.option.selected {
+  border: 4px solid #667eea;
+}
+
+.option-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 10px;
+}
+
+.option:not(.selected) .option-top {
+  margin-bottom: 0;
+}
+
+.option-left {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+}
+
+.radio {
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  border: 3px solid #d1d5db;
+  background: white;
+  flex-shrink: 0;
+}
+
+.radio-selected {
+  border: 5px solid #667eea;
+}
+
+.option-text {
+  font-size: 20px;
+  font-weight: 500;
+  color: #000;
+}
+
+.percentage {
+  font-size: 20px;
+  font-weight: 600;
+  color: #000;
+}
+
+.progress-bar-bg {
+  height: 6px;
+  background: #e5e7eb;
+  border-radius: 3px;
+  overflow: hidden;
+  margin-left: 29px;
+}
+
+.progress-bar {
+  height: 100%;
+  background: #d1d5db;
+  border-radius: 4px;
+  transition: width 0.5s ease;
+}
+
+.progress-selected {
+  background: #667eea;
+}
