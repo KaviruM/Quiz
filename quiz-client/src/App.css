@@ -1,6 +1,6 @@
 .app {
   height: 100vh;
-  width: 100vw;
+  width: 200vw;
   background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
   padding: 0;
   margin: 0;
@@ -104,5 +104,48 @@
 }
 
 .progress-selected {
-  background: #667eea;
+  background: #5d7c9b;
+}
+
+.container {
+  min-height: 100vh;
+  width: 100vw;
+  background: #2e74ff;
+  padding: 10px 10px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+}
+
+.top-section {
+  display: flex;
+  flex-direction: row;
+  align-items: end;
+  gap: 10px;
+  margin-bottom: 10px;
+}
+
+.create-poll-section {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 10px;
+
+}
+
+.poll-selector-container {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+
+}
+
+.poll-selector {
+  padding: 10px;
+  border-radius: 8px;
+  font-size: 16px;
+  border: none;
+  outline: none;
+
 }

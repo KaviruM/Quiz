@@ -5,6 +5,9 @@ function PollingApp() {
   const [polls, setPolls] = useState([]);
   const [myVotes, setMyVotes] = useState({});
   const [ws, setWs] = useState(null);
+  const [newPollTitle, setNewPollTitle] = useState('');
+  const [newPollOptions, setNewPollOptions] = useState(['', '']);
+  const [selectedPollId, setSelectedPollId] = useState('');
 
   
   // Connect to server
@@ -20,6 +23,9 @@ function PollingApp() {
       
       if (data.type === 'init') {
         setPolls(data.polls);
+        if (data.polls.length > 0) {
+          setSelectedPollId(data.polls[0].id);
+        }
       }
       
       if (data.type === 'voteUpdate') {
@@ -30,6 +36,17 @@ function PollingApp() {
               : poll
           )
         );
+      
+      // New poll creation
+      }
+      if (data.type === 'newPoll') {
+        setPolls(currentPolls => {
+          const updated = [...currentPolls, data.poll];
+          if (currentPolls.length === 0) {
+            setSelectedPollId(data.poll.id);
+          }
+          return updated;
+        });
       }
     };
     
@@ -37,7 +54,6 @@ function PollingApp() {
     
     return () => socket.close();
   }, []);
-
 
 
   // Vote for an option
@@ -53,6 +69,26 @@ function PollingApp() {
     setMyVotes({ ...myVotes, [pollId]: optionIndex });
   }
 
+
+  // Create poll
+  function createPoll() {
+    if (!ws) return;
+    
+    const validOptions = newPollOptions.filter(opt => opt.trim() !== '');
+    
+    if (!newPollTitle.trim() || validOptions.length < 2) return;
+    
+    ws.send(JSON.stringify({
+      type: 'createPoll',
+      title: newPollTitle,
+      options: validOptions
+    }));
+    
+    setNewPollTitle('');
+    setNewPollOptions(['', '']);
+  }
+
+
   // Calculate percentage
   function getPercentage(poll, optionIndex) {
     const total = poll.votes.reduce((sum, count) => sum + count, 0);
@@ -66,47 +102,116 @@ function PollingApp() {
     return myVotes[pollId] !== undefined;
   }
 
+  
   // Check if this is user's choice
   function isUserChoice(pollId, optionIndex) {
     return myVotes[pollId] === optionIndex;
   }
 
-  return (
-    <div className="app">
-      {polls.map(poll => (
-        <div key={poll.id} className="poll-card">
-          <h1 className="poll-title">{poll.title}</h1>
 
-          <div className="options">
-            {poll.options.map((option, index) => (
-              <div
-                key={index}
-                className={`option ${isUserChoice(poll.id, index) ? 'selected' : ''}`}
-                onClick={() => vote(poll.id, index)}
-              >
-                <div className="option-top">
-                  <div className="option-left">
-                    <div className={`radio ${isUserChoice(poll.id, index) ? 'radio-selected' : ''}`} />
-                    <span className="option-text">{option}</span>
+  // Get the selected poll to display
+  const selectedPoll = polls.find(poll => poll.id === selectedPollId);
+
+
+
+  return (
+
+    <div className="container">
+
+      <div className="top-section">
+
+        <div className="create-poll-section">
+
+          <h2>Create New Poll</h2>
+
+          <input
+            type="text"
+            placeholder="Poll Title"
+            value={newPollTitle}
+            onChange={(e) => setNewPollTitle(e.target.value)}
+          />
+
+          {newPollOptions.map((option, index) => (
+            <input
+              key={index}
+              type="text"
+              placeholder={`Option ${index + 1}`}
+              value={option}
+              onChange={(e) => {
+                const updatedOptions = [...newPollOptions];
+                updatedOptions[index] = e.target.value;
+                setNewPollOptions(updatedOptions);
+              }}
+            />
+          ))}
+
+          <button onClick={() => setNewPollOptions([...newPollOptions, ''])}> Add Option </button>
+          
+          <button onClick={createPoll}>Create Poll</button>
+
+        </div>
+
+
+        {/* Poll selector section */}
+        {polls.length > 0 && (
+
+          <div className="poll-selector-container">
+
+            <div className="poll-selector">
+
+              <label>Select Poll </label>
+
+              <select value={selectedPollId} onChange={(e) => setSelectedPollId(e.target.value)}>
+                {polls.map(poll => (
+                  <option key={poll.id} value={poll.id}>
+                    {poll.title}
+                  </option>
+                ))}
+
+              </select>
+            </div>
+          </div>
+        )}
+      </div>
+
+
+      {/* Poll display section */}
+      <div className="app">
+        {selectedPoll && (
+          <div key={selectedPoll.id} className="poll-card">
+            <h1 className="poll-title">{selectedPoll.title}</h1>
+
+            <div className="options">
+              {selectedPoll.options.map((option, index) => (
+                <div
+                  key={index}
+                  className={`option ${isUserChoice(selectedPoll.id, index) ? 'selected' : ''}`}
+                  onClick={() => vote(selectedPoll.id, index)}
+                >
+                  <div className="option-top">
+                    <div className="option-left">
+                      <div className={`radio ${isUserChoice(selectedPoll.id, index) ? 'radio-selected' : ''}`} />
+                      <span className="option-text">{option}</span>
+                    </div>
+                    {didUserVote(selectedPoll.id) && (
+                      <span className="percentage">{getPercentage(selectedPoll, index)}%</span>
+                    )}
                   </div>
-                  {didUserVote(poll.id) && (
-                    <span className="percentage">{getPercentage(poll, index)}%</span>
+
+                  {didUserVote(selectedPoll.id) && (
+                    <div className="progress-bar-bg">
+                      <div 
+                        className={`progress-bar ${isUserChoice(selectedPoll.id, index) ? 'progress-selected' : ''}`}
+                        style={{ width: `${getPercentage(selectedPoll, index)}%` }}
+                      />
+                    </div>
                   )}
                 </div>
-
-                {didUserVote(poll.id) && (
-                  <div className="progress-bar-bg">
-                    <div 
-                      className={`progress-bar ${isUserChoice(poll.id, index) ? 'progress-selected' : ''}`}
-                      style={{ width: `${getPercentage(poll, index)}%` }}
-                    />
-                  </div>
-                )}
-              </div>
-            ))}
+              ))}
+            </div>
           </div>
-        </div>
-      ))}
+        )}
+      </div>
     </div>
   );
 }
