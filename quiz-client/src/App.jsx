@@ -116,9 +116,36 @@ function PollingApp() {
 
   return (
 
+  // Main container
     <div className="container">
 
       <div className="top-section">
+
+        {/* Poll selector section */}
+        {polls.length > 0 && (
+
+          <div className="poll-selector-container">
+
+            <div className="poll-selector">
+
+              <label>Select Poll </label>
+
+              <select value={selectedPollId} onChange={(e) => setSelectedPollId(e.target.value)}>
+                {polls.map(poll => (
+                  <option key={poll.id} value={poll.id}>
+                    {poll.title}
+                  </option>
+                ))}
+
+              </select>
+            </div>
+          </div>
+        )}
+      </div>
+
+
+      {/* Poll Creation Section */}
+      <div className="app">
 
         <div className="create-poll-section">
 
@@ -152,31 +179,8 @@ function PollingApp() {
         </div>
 
 
-        {/* Poll selector section */}
-        {polls.length > 0 && (
-
-          <div className="poll-selector-container">
-
-            <div className="poll-selector">
-
-              <label>Select Poll </label>
-
-              <select value={selectedPollId} onChange={(e) => setSelectedPollId(e.target.value)}>
-                {polls.map(poll => (
-                  <option key={poll.id} value={poll.id}>
-                    {poll.title}
-                  </option>
-                ))}
-
-              </select>
-            </div>
-          </div>
-        )}
-      </div>
-
-
-      {/* Poll display section */}
-      <div className="app">
+        
+        {/* Poll Display Section */}
         {selectedPoll && (
           <div key={selectedPoll.id} className="poll-card">
             <h1 className="poll-title">{selectedPoll.title}</h1>

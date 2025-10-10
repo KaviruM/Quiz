@@ -1,13 +1,12 @@
-.app {
-  height: 100vh;
-  width: 200vw;
-  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-  padding: 0;
-  margin: 0;
+.app {  
   display: flex;
-  align-items: center;
+  align-items: flex-start;
   justify-content: center;
-  overflow: hidden;
+  gap: 20px;
+  width: 100%;
+  max-width: 1400px;
+  padding: 20px;
+
 }
 
 .poll-card {
@@ -118,34 +117,120 @@
   gap: 10px;
 }
 
+
+
+
+.container {
+  min-height: 100vh;
+  width: 100vw;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 20px;
+}
+
 .top-section {
   display: flex;
   flex-direction: row;
-  align-items: end;
-  gap: 10px;
-  margin-bottom: 10px;
+  align-items: flex-end;
+  gap: 20px;
+  width: 100%;
+  max-width: 1400px;
+
+  justify-content: center;
+  color: #000;
+
 }
 
 .create-poll-section {
+  background: white;
+  border-radius: 10px;
+  padding: 20px;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
   display: flex;
   flex-direction: column;
-  align-items: flex-start;
-  gap: 10px;
+  gap: 12px;
+  flex: 1;
+  min-width: 300px;
+  max-width: 600px;
+}
 
+.create-poll-section h2 {
+  margin: 0 0 10px 0;
+  font-size: 24px;
+  font-weight: 700;
+  color: #000;
+}
+
+.create-poll-section input {
+  padding: 12px;
+  border-radius: 8px;
+  border: 2px solid #e5e7eb;
+  font-size: 16px;
+  outline: none;
+}
+
+.create-poll-section input:focus {
+  border-color: #667eea;
+}
+
+.create-poll-section button {
+  padding: 12px 20px;
+  border-radius: 8px;
+  border: none;
+  background: #667eea;
+  color: white;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.create-poll-section button:hover {
+  background: #5568d3;
 }
 
 .poll-selector-container {
+  background: rgb(255, 255, 255);
+  border-radius: 10px;
+  padding: 20px;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
   display: flex;
   align-items: center;
-  gap: 10px;
-
+  flex: 1;
+  min-width: 300px;
+  max-width: 600px;
 }
 
 .poll-selector {
-  padding: 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  width: 100%;
+  min-width: 200px;
+  max-width: 400px;
+  margin: 0 auto;
+  color: #000;
+}
+
+.poll-selector label {
+  font-size: 18px;
+  font-weight: 600;
+  color: #000;
+}
+
+.poll-selector select {
+  padding: 12px;
   border-radius: 8px;
   font-size: 16px;
-  border: none;
+  border: 2px solid #205ace;
   outline: none;
+  cursor: pointer;
+  background: rgb(0, 0, 0);
+}
 
+.poll-selector select:focus {
+  border-color: #667eea;
 }
